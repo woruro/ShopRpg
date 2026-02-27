@@ -4,10 +4,6 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    // ステータス
-    public int money = 1000;
-    public int level = 1;
-    public int atk = 10;
     public bool hasSkill = false;
 
     // UI
@@ -22,10 +18,10 @@ public class GameManager : MonoBehaviour
     public void BuyLevel()
     {
         int cost = 200;
-        if (money >= cost)
+        if (PlayerStatus.Money >= cost)
         {
-            money -= cost;
-            level++;
+            PlayerStatus.Money -= cost;
+            PlayerStatus.Level++;
             UpdateUI();
         }
     }
@@ -33,10 +29,10 @@ public class GameManager : MonoBehaviour
     public void BuyAttack()
     {
         int cost = 150;
-        if (money >= cost)
+        if (PlayerStatus.Money >= cost)
         {
-            money -= cost;
-            atk += 5;
+            PlayerStatus.Money -= cost;
+            PlayerStatus.Attack += 5;
             UpdateUI();
         }
     }
@@ -44,9 +40,9 @@ public class GameManager : MonoBehaviour
     public void BuySkill()
     {
         int cost = 300;
-        if (money >= cost && !hasSkill)
+        if (PlayerStatus.Money >= cost && !hasSkill)
         {
-            money -= cost;
+            PlayerStatus.Money -= cost;
             hasSkill = true;
             UpdateUI();
         }
@@ -54,7 +50,7 @@ public class GameManager : MonoBehaviour
 
     void UpdateUI()
     {
-        moneyText.text = $"所持金：{money}G";
-        statusText.text = $"Lv {level}　ATK {atk}　SKILL: {(hasSkill ? "あり" : "なし")}";
+        moneyText.text = $"所持金：{PlayerStatus.Money}G";
+        statusText.text = $"Lv {PlayerStatus.Level}　ATK {PlayerStatus.Attack}　SKILL: {(hasSkill ? "あり" : "なし")}";
     }
 }

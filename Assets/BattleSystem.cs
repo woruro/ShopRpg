@@ -4,12 +4,10 @@ using UnityEngine.UI;
 
 public class BattleSystem : MonoBehaviour
 {
-    public GameManager gameManager;   // プレイヤーのステータスを参照
     public TextMeshProUGUI playerHpText;
     public TextMeshProUGUI bossHpText;
     public TextMeshProUGUI messageText;
 
-    int playerHp = 200;
     int bossHp = 500;
     int bossAtk = 15;   // ボスの攻撃力
 
@@ -21,7 +19,7 @@ public class BattleSystem : MonoBehaviour
     public void Attack()
     {
         // プレイヤー攻撃（ATKはGameManagerの値を使用）
-        bossHp -= gameManager.atk;
+        bossHp -= PlayerStatus.Attack;
 
         if (bossHp <= 0)
         {
@@ -32,24 +30,24 @@ public class BattleSystem : MonoBehaviour
         }
 
         // ボス反撃
-        playerHp -= bossAtk;
+        PlayerStatus.HP -= bossAtk;
 
-        if (playerHp <= 0)
+        if (PlayerStatus.HP <= 0)
         {
-            playerHp = 0;
+            PlayerStatus.HP = 0;
             UpdateUI();
             messageText.text = " 敗北…やられてしまった…";
             return;
         }
 
         UpdateUI();
-        messageText.text = $" プレイヤーの攻撃！ {gameManager.atk} ダメージ\n" +
+        messageText.text = $" プレイヤーの攻撃！ {PlayerStatus.Attack} ダメージ\n" +
                            $" ボスの反撃！ {bossAtk} ダメージ";
     }
 
     void UpdateUI()
     {
-        playerHpText.text = $"HP：{playerHp}";
+        playerHpText.text = $"HP：{PlayerStatus.HP}";
         bossHpText.text = $"BOSS HP：{bossHp}";
     }
 }
